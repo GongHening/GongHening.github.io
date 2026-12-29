@@ -1,0 +1,224 @@
+/* Journal-style index for the Blogs collection. */
+
+.journal-post-page {
+  .journal-blog-index {
+    > p:first-child {
+      max-width: 38rem;
+      margin: 0 0 clamp(4rem, 7vw, 5.75rem);
+      color: var(--journal-muted);
+      font-family: var(--journal-serif);
+      font-size: 1.08rem;
+      font-style: italic;
+      line-height: 1.65;
+    }
+
+    > h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.9rem, 3vw, 2.35rem);
+    }
+
+    > h2 + p {
+      max-width: 40rem;
+      margin: 0 0 2.5rem;
+      color: var(--journal-muted);
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    .list__item {
+      margin: 0;
+      opacity: 1;
+      -webkit-animation: none;
+              animation: none;
+      -webkit-transform: none;
+              transform: none;
+    }
+
+    .archive__item {
+      position: relative;
+      min-height: 0;
+      color: var(--journal-ink);
+      background: transparent;
+      border: 0;
+      border-top: 1px solid var(--journal-rule);
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
+      -webkit-transition: none;
+              transition: none;
+
+      &:hover,
+      &:focus-within {
+        background: transparent;
+        border-color: var(--journal-rule-strong);
+        box-shadow: none;
+        -webkit-transform: none;
+                transform: none;
+      }
+    }
+
+    .list__item:last-of-type .archive__item {
+      border-bottom: 1px solid var(--journal-rule);
+    }
+
+    .archive__item-accent {
+      display: none;
+    }
+
+    .archive__item-body {
+      padding: 1.55rem 0;
+    }
+
+    .archive__item-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(9rem, 12rem);
+      align-items: baseline;
+      gap: 2rem;
+    }
+
+    .archive__item-left {
+      width: 100%;
+      min-width: 0;
+      align-self: stretch;
+    }
+
+    .archive__item-title {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      padding: 0;
+      color: var(--journal-ink);
+      font-family: var(--journal-serif);
+      font-size: 1.42rem;
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+
+    }
+
+    .archive__item-description {
+      margin-top: 0.42rem;
+      margin-bottom: 0;
+      color: var(--journal-muted);
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .archive__item-right {
+      display: grid;
+      width: auto;
+      padding: 0;
+      justify-items: end;
+      align-items: baseline;
+      gap: 0.35rem;
+      border: 0;
+    }
+
+    .archive__item-meta-item {
+      display: block;
+      min-height: 0;
+      padding: 0;
+      color: var(--journal-faint);
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      font-family: $monospace;
+      font-size: 0.68rem;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+      text-align: right;
+    }
+
+    .archive__item-meta-icon {
+      display: none;
+    }
+  }
+}
+
+.home-page .home-blog-entry {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 1.55rem 0;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2rem;
+  color: var(--journal-ink);
+  border-top: 1px solid var(--journal-rule);
+  border-bottom: 1px solid var(--journal-rule);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--journal-accent);
+    border-color: var(--journal-rule-strong);
+  }
+}
+
+.home-page .home-blog-entry__title {
+  font-family: var(--journal-serif);
+  font-size: 1.42rem;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.home-page .home-blog-entry__meta {
+  color: var(--journal-faint);
+  font-family: $monospace;
+  font-size: 0.69rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .journal-post-page .journal-blog-index {
+    > p:first-child {
+      margin-bottom: 3.5rem;
+      font-size: 1rem;
+    }
+
+    > h2 {
+      font-size: 1.75rem;
+    }
+
+    .archive__item-row {
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+
+    .archive__item-right {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .archive__item-meta-item {
+      flex: 0 1 auto;
+      min-width: 0;
+      text-align: left;
+    }
+  }
+}
+
+@media (max-width: 599px) {
+  .journal-post-page .journal-blog-index {
+    .archive__item-body {
+      padding: 1.3rem 0;
+    }
+
+    .archive__item-title {
+      font-size: 1.24rem;
+    }
+  }
+
+  .home-page .home-blog-entry {
+    padding: 1.3rem 0;
+    gap: 1rem;
+  }
+
+  .home-page .home-blog-entry__title {
+    font-size: 1.24rem;
+  }
+}

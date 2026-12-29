@@ -1,0 +1,45 @@
+{% include base_path %}
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        <button><div class="navicon"></div></button>
+        <ul class="visible-links">
+          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
+          {% for link in site.data.navigation.main %}
+            {% if link.url contains 'http' %}
+              {% assign domain = '' %}
+              {% else %}
+              {% assign domain = base_path %}
+            {% endif %}
+            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+      {% if page.body_class == "home-page" or page.body_class == "journal-post-page" %}
+        <div class="theme-picker" data-theme-picker>
+          <button class="theme-picker__trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-picker-menu" data-theme-trigger>
+            <svg class="theme-picker__trigger-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.25"></circle>
+              <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z"></path>
+            </svg>
+            <span class="sr-only">Appearance</span>
+          </button>
+          <div class="theme-picker__menu" id="theme-picker-menu" role="radiogroup" aria-label="Appearance" hidden data-theme-menu>
+            <button class="theme-picker__option" type="button" role="radio" aria-checked="true" tabindex="0" data-theme-option="system">
+              <span>System</span><span class="theme-picker__check" aria-hidden="true">&#10003;</span>
+            </button>
+            <button class="theme-picker__option" type="button" role="radio" aria-checked="false" tabindex="-1" data-theme-option="light">
+              <span>Light</span><span class="theme-picker__check" aria-hidden="true">&#10003;</span>
+            </button>
+            <button class="theme-picker__option" type="button" role="radio" aria-checked="false" tabindex="-1" data-theme-option="dark">
+              <span>Dark</span><span class="theme-picker__check" aria-hidden="true">&#10003;</span>
+            </button>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

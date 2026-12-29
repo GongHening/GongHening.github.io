@@ -1,0 +1,809 @@
+/* ==========================================================================
+   PREMIUM ACADEMIC JOURNAL HOME PAGE
+   ========================================================================== */
+
+:root.home-theme {
+  color-scheme: light;
+  background: #f3f9fd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root.home-theme:not([data-theme="light"]) {
+    color-scheme: dark;
+    background: #081720;
+  }
+}
+
+:root.home-theme[data-theme="dark"] {
+  color-scheme: dark;
+  background: #081720;
+}
+
+body.home-page,
+body.journal-post-page {
+  --journal-canvas: #f3f9fd;
+  --journal-paper: #ffffff;
+  --journal-paper-elevated: #f8fcff;
+  --journal-ink: #132630;
+  --journal-muted: #536b78;
+  --journal-faint: #5d7582;
+  --journal-rule: rgba(35, 111, 158, 0.16);
+  --journal-rule-strong: rgba(35, 111, 158, 0.3);
+  --journal-accent: #236f9e;
+  --journal-accent-soft: rgba(56, 189, 248, 0.12);
+  --journal-sky: #38bdf8;
+  --journal-sky-glow: rgba(56, 189, 248, 0.1);
+  --journal-nav: rgba(243, 249, 253, 0.76);
+  --journal-glass: rgba(248, 252, 255, 0.68);
+  --journal-glass-border: rgba(255, 255, 255, 0.78);
+  --journal-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  --journal-glass-shadow: 0 14px 38px rgba(31, 81, 112, 0.11);
+  --journal-shadow: 0 14px 38px rgba(31, 81, 112, 0.11);
+  --journal-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Noto Serif SC", serif;
+  --journal-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+  color-scheme: light;
+  color: var(--journal-ink);
+  background-color: var(--journal-canvas);
+  background-image: radial-gradient(circle at 78% -10rem, var(--journal-sky-glow), transparent 34rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.home-page,
+  :root:not([data-theme="light"]) body.journal-post-page {
+    --journal-canvas: #081720;
+    --journal-paper: #0d1e28;
+    --journal-paper-elevated: #132833;
+    --journal-ink: #eaf7fc;
+    --journal-muted: #a9c1cc;
+    --journal-faint: #7f9caa;
+    --journal-rule: rgba(117, 203, 242, 0.18);
+    --journal-rule-strong: rgba(117, 203, 242, 0.32);
+    --journal-accent: #75cbf2;
+    --journal-accent-soft: rgba(56, 189, 248, 0.13);
+    --journal-sky: #38bdf8;
+    --journal-sky-glow: rgba(56, 189, 248, 0.07);
+    --journal-nav: rgba(8, 23, 32, 0.74);
+    --journal-glass: rgba(13, 30, 40, 0.68);
+    --journal-glass-border: rgba(117, 203, 242, 0.18);
+    --journal-glass-highlight: inset 0 1px 0 rgba(234, 247, 252, 0.08);
+    --journal-glass-shadow: 0 16px 44px rgba(0, 0, 0, 0.3);
+    --journal-shadow: 0 16px 44px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] body.home-page,
+:root[data-theme="dark"] body.journal-post-page {
+  --journal-canvas: #081720;
+  --journal-paper: #0d1e28;
+  --journal-paper-elevated: #132833;
+  --journal-ink: #eaf7fc;
+  --journal-muted: #a9c1cc;
+  --journal-faint: #7f9caa;
+  --journal-rule: rgba(117, 203, 242, 0.18);
+  --journal-rule-strong: rgba(117, 203, 242, 0.32);
+  --journal-accent: #75cbf2;
+  --journal-accent-soft: rgba(56, 189, 248, 0.13);
+  --journal-sky: #38bdf8;
+  --journal-sky-glow: rgba(56, 189, 248, 0.07);
+  --journal-nav: rgba(8, 23, 32, 0.74);
+  --journal-glass: rgba(13, 30, 40, 0.68);
+  --journal-glass-border: rgba(117, 203, 242, 0.18);
+  --journal-glass-highlight: inset 0 1px 0 rgba(234, 247, 252, 0.08);
+  --journal-glass-shadow: 0 16px 44px rgba(0, 0, 0, 0.3);
+  --journal-shadow: 0 16px 44px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+.home-page,
+.journal-post-page {
+  min-height: 100vh;
+  font-family: var(--journal-sans);
+
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--journal-glass-border);
+    background: var(--journal-nav);
+    box-shadow: var(--journal-glass-highlight);
+    -webkit-backdrop-filter: saturate(135%) blur(20px);
+            backdrop-filter: saturate(135%) blur(20px);
+    -webkit-animation: none;
+            animation: none;
+  }
+
+  .masthead__inner-wrap {
+    max-width: 1180px;
+    padding: 0.7rem 2rem;
+  }
+
+  .masthead__menu-item--lg {
+    font-family: var(--journal-serif);
+    font-size: 1.02rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .masthead__menu {
+    display: flex;
+    align-items: center;
+  }
+
+  .greedy-nav {
+    display: block;
+    min-width: 0;
+    flex: 1;
+    align-items: center;
+    background: transparent;
+
+    > button {
+      display: none;
+    }
+
+    .visible-links {
+      display: inline-flex;
+      min-width: 0;
+      align-items: center;
+    }
+
+    a {
+      color: var(--journal-ink);
+    }
+
+    .visible-links a:hover,
+    .visible-links a:focus-visible {
+      color: var(--journal-accent);
+      opacity: 1;
+    }
+  }
+
+  .theme-picker {
+    position: relative;
+    flex: 0 0 auto;
+    margin-left: 1rem;
+  }
+
+  .theme-picker__trigger,
+  .theme-picker__option {
+    font-family: var(--journal-sans);
+  }
+
+  .theme-picker__trigger {
+    position: static;
+    display: inline-grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    padding: 0;
+    place-items: center;
+    color: var(--journal-ink);
+    background: var(--journal-glass);
+    border: 1px solid var(--journal-glass-border);
+    border-radius: 50%;
+    box-shadow: var(--journal-glass-highlight);
+    -webkit-backdrop-filter: saturate(130%) blur(16px);
+            backdrop-filter: saturate(130%) blur(16px);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--journal-accent);
+      border-color: var(--journal-rule-strong);
+    }
+  }
+
+  .theme-picker__trigger-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+
+    circle {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+    }
+
+    path {
+      fill: currentColor;
+    }
+  }
+
+  .theme-picker__menu {
+    position: absolute;
+    top: calc(100% + 0.65rem);
+    right: 0;
+    z-index: 80;
+    width: 10.75rem;
+    padding: 0.35rem;
+    background: var(--journal-glass);
+    border: 1px solid var(--journal-glass-border);
+    border-radius: 4px;
+    box-shadow: var(--journal-glass-highlight), var(--journal-glass-shadow);
+    -webkit-backdrop-filter: saturate(130%) blur(22px);
+            backdrop-filter: saturate(130%) blur(22px);
+  }
+
+  .theme-picker__menu[hidden] {
+    display: none;
+  }
+
+  .theme-picker__option {
+    position: static;
+    display: grid;
+    width: 100%;
+    height: auto;
+    min-height: 2.45rem;
+    padding: 0.55rem 0.7rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    color: var(--journal-ink);
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 2px;
+    font-size: 0.82rem;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--journal-accent-soft);
+    }
+
+    &[aria-checked="false"] .theme-picker__check {
+      opacity: 0;
+    }
+  }
+
+  .theme-picker__check {
+    color: var(--journal-accent);
+    font-weight: 700;
+  }
+}
+
+.home-page {
+  #main {
+    display: grid;
+    width: auto;
+    max-width: 1180px;
+    margin-top: clamp(3.5rem, 7vw, 6.5rem);
+    padding-right: 2rem;
+    padding-left: 2rem;
+    grid-template-columns: minmax(10rem, 11rem) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 5rem);
+    -webkit-animation: none;
+            animation: none;
+  }
+
+  .sidebar,
+  .page,
+  .page__inner-wrap,
+  .page__content {
+    float: none;
+    width: auto;
+    min-width: 0;
+    margin-right: 0;
+    margin-left: 0;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .page__content {
+    color: var(--journal-ink);
+    font-size: 1rem;
+    line-height: 1.75;
+
+    > h1 {
+      margin: 0 0 1.5rem;
+      padding: 0;
+      color: var(--journal-ink);
+      font-family: var(--journal-serif);
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      text-transform: none;
+    }
+
+    > h1:first-of-type {
+      margin-top: 0;
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+    }
+
+    > h1:first-of-type + p {
+      max-width: 38rem;
+      margin: 0;
+      color: var(--journal-ink);
+      font-family: var(--journal-serif);
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: 0;
+    }
+
+    > h1:not(:first-of-type) + p {
+      max-width: 38rem;
+      margin: -0.25rem 0 2.25rem;
+      color: var(--journal-muted);
+      font-family: var(--journal-sans);
+      font-size: 1rem;
+      font-style: normal;
+      line-height: 1.7;
+    }
+
+    > h2 {
+      margin: 0 0 0.7rem;
+      padding: 0;
+      color: var(--journal-ink);
+      font-family: var(--journal-serif);
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    > h2 + p {
+      max-width: 41rem;
+      margin: 0 0 2.25rem;
+      color: var(--journal-muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    > p {
+      color: var(--journal-muted);
+    }
+
+    > p > em {
+      color: inherit;
+    }
+
+    > hr {
+      display: block;
+      width: 100%;
+      height: 0;
+      margin: clamp(4.75rem, 8vw, 7rem) 0 1.45rem;
+      background: transparent;
+      border: 0;
+    }
+
+    > hr + h1 {
+      margin-top: 0;
+    }
+
+    > hr:last-child {
+      display: none;
+    }
+  }
+
+  .list__item {
+    margin: 0;
+    opacity: 1;
+    -webkit-animation: none;
+            animation: none;
+    -webkit-transform: none;
+            transform: none;
+  }
+
+  .archive__item,
+  .archive__item[data-collection="Education"],
+  .archive__item[data-collection="Experience"],
+  .archive__item[data-collection="Blogs"] {
+    min-height: 0;
+    color: var(--journal-ink);
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--journal-rule);
+    border-radius: 0;
+    box-shadow: none;
+    cursor: default;
+    overflow: visible;
+    -webkit-transition: none;
+            transition: none;
+
+    &:hover,
+    &:focus-within {
+      background: transparent;
+      border-color: var(--journal-rule-strong);
+      border-radius: 0;
+      box-shadow: none;
+      -webkit-transform: none;
+              transform: none;
+    }
+
+    .archive__item-accent,
+    .archive__item-link {
+      display: none;
+    }
+
+    .archive__item-body {
+      padding: 1.35rem 0;
+    }
+
+    .archive__item-row {
+      display: grid;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .archive__item-left {
+      width: 100%;
+      min-width: 0;
+      align-self: stretch;
+    }
+
+    .archive__item-title {
+      margin: 0;
+      padding: 0;
+      color: var(--journal-ink);
+      font-family: var(--journal-serif);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.22em;
+
+        &:hover,
+        &:focus-visible {
+          color: var(--journal-accent);
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .archive__item-description {
+      color: var(--journal-muted);
+    }
+  }
+
+  .archive__item[data-collection="Education"],
+  .archive__item[data-collection="Experience"] {
+    border-bottom: 1px solid var(--journal-rule);
+
+    .archive__item-body {
+      padding: 0.65rem 0;
+    }
+
+    .archive__item-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .archive__item-left {
+      align-self: center;
+    }
+
+    .archive__item-title {
+      font-size: 1.42rem;
+      line-height: 1.35;
+    }
+
+    .archive__item-right {
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  .archive__item[data-collection="Education"] .education-card__major,
+  .archive__item[data-collection="Experience"] .experience-card__role {
+    margin-top: 0.45rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .archive__item[data-collection="Education"] .archive__item-logo,
+  .archive__item[data-collection="Experience"] .experience-card__logo {
+    width: 7.25rem;
+    height: 7.25rem;
+    padding: 0;
+    object-fit: contain;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .archive__item[data-collection="Experience"] {
+    .archive__item-right {
+      align-self: center;
+    }
+
+    .experience-card__logo {
+      margin: 0;
+    }
+  }
+
+  .archive__item[data-collection="Education"] .archive__item-time,
+  .archive__item[data-collection="Experience"] .archive__item-time {
+    display: block;
+    margin: 1rem 0 0;
+    color: var(--journal-faint);
+    font-family: $monospace;
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .archive__item[data-collection="Blogs"] {
+    .archive__item-body {
+      padding: 1.45rem 0;
+    }
+
+    .archive__item-row {
+      grid-template-columns: minmax(0, 1fr) minmax(9rem, 12rem);
+      align-items: baseline;
+    }
+
+    .archive__item-title {
+      font-size: 1.38rem;
+      line-height: 1.35;
+    }
+
+    .archive__item-description {
+      margin-top: 0.42rem;
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .archive__item-right {
+      display: grid;
+      width: auto;
+      padding: 0;
+      justify-content: stretch;
+      justify-items: end;
+      align-items: baseline;
+      gap: 0.35rem;
+      border: 0;
+    }
+
+    .archive__item-meta-item {
+      display: block;
+      min-height: 0;
+      padding: 0;
+      color: var(--journal-faint);
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      font-family: $monospace;
+      font-size: 0.68rem;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+      text-align: right;
+    }
+
+    .archive__item-meta-icon {
+      display: none;
+    }
+  }
+
+  .page__content > .list__item:last-of-type .archive__item[data-collection="Blogs"] {
+    border-bottom: 1px solid var(--journal-rule);
+  }
+
+  .home-awards {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--journal-rule);
+
+    li {
+      display: grid;
+      margin: 0;
+      padding: 1.2rem 0;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 2rem;
+      border-bottom: 1px solid var(--journal-rule);
+    }
+
+    strong {
+      color: var(--journal-ink);
+      font-family: var(--journal-serif);
+      font-size: 1.08rem;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+
+    time,
+    li:nth-child(2) time,
+    li:nth-child(3) time {
+      justify-self: end;
+      width: auto;
+      padding: 0;
+      color: var(--journal-faint);
+      background: transparent;
+      border-radius: 0;
+      font-family: $monospace;
+      font-size: 0.69rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+  }
+}
+
+.no-js .theme-picker {
+  display: none;
+}
+
+.theme-ready .home-page,
+.theme-ready .home-page .masthead,
+.theme-ready .home-page .theme-picker__menu,
+.theme-ready .journal-post-page,
+.theme-ready .journal-post-page .masthead,
+.theme-ready .journal-post-page .theme-picker__menu {
+  -webkit-transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+          transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+@media (max-width: 1079px) {
+  .home-page {
+    #main {
+      display: block;
+      margin-top: 2.5rem;
+      padding-right: 1.5rem;
+      padding-left: 1.5rem;
+    }
+
+  }
+}
+
+@media (max-width: 767px) {
+  .home-page {
+    .masthead__inner-wrap {
+      padding: 0.55rem 1.25rem;
+    }
+
+    #main {
+      margin-top: 2rem;
+      padding-right: 1.15rem;
+      padding-left: 1.15rem;
+    }
+
+    .page__content {
+      > h1,
+      > h1:first-of-type {
+        font-size: 2rem;
+      }
+
+      > h1:first-of-type + p {
+        max-width: 38rem;
+        font-size: 1rem;
+        line-height: 1.7;
+        letter-spacing: 0;
+      }
+
+      > h1:not(:first-of-type) + p {
+        margin-bottom: 1.8rem;
+        font-size: 0.96rem;
+      }
+
+      > h2 {
+        font-size: 1.75rem;
+      }
+
+      > h2 + p {
+        margin-bottom: 1.75rem;
+      }
+
+      > hr {
+        margin-top: 4.25rem;
+      }
+    }
+
+    .archive__item[data-collection="Blogs"] {
+      .archive__item-row {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
+
+      .archive__item-left {
+        width: 100%;
+      }
+
+      .archive__item-right {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+      }
+
+      .archive__item-meta-item {
+        flex: 0 1 auto;
+        min-width: 0;
+        text-align: left;
+      }
+    }
+  }
+}
+
+@media (max-width: 599px) {
+  body.home-page {
+    padding-bottom: 4rem;
+  }
+
+  .home-page {
+    .archive__item[data-collection="Education"] {
+      .archive__item-body {
+        padding: 0.55rem 0;
+      }
+
+      .archive__item-row {
+        gap: 1rem;
+      }
+
+      .archive__item-title {
+        font-size: 1.22rem;
+      }
+
+      .archive__item-logo {
+        width: 6.25rem;
+        height: 6.25rem;
+      }
+    }
+
+    .archive__item[data-collection="Experience"] {
+      .archive__item-body {
+        padding: 0.55rem 0;
+      }
+
+      .archive__item-row {
+        gap: 1rem;
+      }
+
+      .archive__item-title {
+        font-size: 1.22rem;
+      }
+
+      .experience-card__logo {
+        width: 6.25rem;
+        height: 6.25rem;
+      }
+    }
+
+    .archive__item[data-collection="Blogs"] {
+      .archive__item-body {
+        padding: 1.25rem 0;
+      }
+
+      .archive__item-title {
+        font-size: 1.24rem;
+      }
+    }
+
+    .home-awards li {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      padding: 1rem 0;
+    }
+
+    .home-awards time,
+    .home-awards li:nth-child(2) time,
+    .home-awards li:nth-child(3) time {
+      justify-self: start;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-ready .home-page,
+  .theme-ready .home-page .masthead,
+  .theme-ready .home-page .theme-picker__menu,
+  .theme-ready .journal-post-page,
+  .theme-ready .journal-post-page .masthead,
+  .theme-ready .journal-post-page .theme-picker__menu {
+    -webkit-transition: none;
+            transition: none;
+  }
+
+  .home-page #main,
+  .home-page .list__item {
+    opacity: 1;
+    -webkit-animation: none;
+            animation: none;
+    -webkit-transform: none;
+            transform: none;
+  }
+}

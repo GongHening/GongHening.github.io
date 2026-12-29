@@ -1,0 +1,82 @@
+/* Shared link and row interactions for the journal theme. */
+
+.home-page,
+.journal-post-page {
+  a {
+    text-decoration: none !important;
+    -webkit-transition: color 140ms ease, border-color 140ms ease;
+            transition: color 140ms ease, border-color 140ms ease;
+  }
+
+  a:focus:not(:focus-visible) {
+    outline: 0;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--journal-accent);
+    outline-offset: 3px;
+  }
+
+  .journal-entry {
+    position: relative;
+    cursor: default !important;
+  }
+
+  .journal-entry:not(.journal-entry--linked) {
+    -webkit-transition: none;
+            transition: none;
+
+    &:hover,
+    &:focus-within {
+      color: var(--journal-ink);
+      border-color: var(--journal-rule);
+    }
+  }
+
+  .journal-entry--linked {
+    cursor: pointer !important;
+    -webkit-transition: color 140ms ease, border-color 140ms ease;
+            transition: color 140ms ease, border-color 140ms ease;
+
+    &:hover,
+    &:focus-within,
+    &:focus-visible {
+      color: var(--journal-accent);
+      border-color: var(--journal-rule-strong);
+
+      .archive__item-title,
+      .home-blog-entry__title {
+        color: var(--journal-accent);
+      }
+    }
+  }
+
+  .journal-entry__link {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    cursor: pointer;
+  }
+}
+
+.home-page {
+  .page__content > h1 + p.home-blog-entry-wrap {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page,
+  .journal-post-page {
+    a,
+    .archive__item,
+    .home-blog-entry {
+      -webkit-transition: none;
+              transition: none;
+    }
+  }
+}

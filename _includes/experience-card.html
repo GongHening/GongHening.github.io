@@ -1,0 +1,31 @@
+<div class="list__item">
+  <article class="archive__item journal-entry{% if include.url %} journal-entry--linked{% endif %}" data-collection="Experience">
+    {% if include.url %}<a class="journal-entry__link" href="{{ include.url }}" rel="external" aria-label="Visit {{ include.organization }} website"></a>{% endif %}
+    <div class="archive__item-body">
+      <div class="archive__item-row">
+        <div class="archive__item-left">
+          <h2 class="archive__item-title">
+            {{ include.organization }}
+          </h2>
+          {% if include.role %}<p class="archive__item-description experience-card__role">{{ include.role }}</p>{% endif %}
+          <span class="archive__item-time experience-card__time">{{ include.time }}</span>
+        </div>
+        {% if include.logo %}
+          <div class="archive__item-right">
+            {% if include.logo == "/images/Will-logo.png" %}
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="/images/Will-logo-72.webp 72w, /images/Will-logo-144.webp 144w"
+                  sizes="(min-width: 768px) 116px, 100px">
+                <img class="archive__item-logo experience-card__logo" src="{{ include.logo }}" alt="{{ include.organization }} logo" width="826" height="847" loading="lazy" decoding="async">
+              </picture>
+            {% else %}
+              <img class="archive__item-logo experience-card__logo" src="{{ include.logo }}" alt="{{ include.organization }} logo" loading="lazy" decoding="async">
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </article>
+</div>

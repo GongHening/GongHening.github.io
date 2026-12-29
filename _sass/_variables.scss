@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Variables
+   ========================================================================== */
+
+/*
+   Typography
+   ========================================================================== */
+
+$doc-font-size              : 16;
+
+/* paragraph indention */
+$paragraph-indent           : false; // true, false (default)
+$indent-var                 : 1.3em;
+
+/* system typefaces */
+$serif                      : Georgia, "Noto Serif SC", "Source Han Serif SC", Times, serif;
+$sans-serif                 : -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+$monospace                  : "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+/* sans serif typefaces */
+$sans-serif-narrow          : $sans-serif;
+$helvetica                  : Helvetica, "Helvetica Neue", Arial, sans-serif;
+
+/* serif typefaces */
+$georgia                    : Georgia, serif;
+$times                      : Times, serif;
+$bodoni                     : "Bodoni MT", serif;
+$calisto                    : "Calisto MT", serif;
+$garamond                   : Garamond, serif;
+
+$global-font-family         : $sans-serif;
+$header-font-family         : $sans-serif;
+$caption-font-family        : $serif;
+
+/* type scale */
+$type-size-1                : 2.441em;  // ~39.056px
+$type-size-2                : 1.953em;  // ~31.248px
+$type-size-3                : 1.563em;  // ~25.008px
+$type-size-4                : 1.25em;   // ~20px
+$type-size-5                : 1em;      // ~16px
+$type-size-6                : 0.75em;   // ~12px
+$type-size-7                : 0.6875em; // ~11px
+$type-size-8                : 0.625em;  // ~10px
+
+
+/*
+   Colors — Refined palette
+   ========================================================================== */
+
+$gray                       : #6e6e73;
+$dark-gray                  : #1d1d1f;
+$darker-gray                : #111113;
+$light-gray                 : #d2d2d7;
+$lighter-gray               : #f5f5f7;
+
+$body-color                 : #fff;
+$background-color           : #fff;
+$code-background-color      : #f0f0f2;
+$code-background-color-dark : #e8e8ed;
+$text-color                 : #1d1d1f;
+$border-color               : #d2d2d7;
+$surface-color              : #fff;
+$surface-muted-color        : #f5f5f7;
+$soft-border-color          : rgba(29, 29, 31, 0.1);
+$muted-text-color           : #6e6e73;
+$subtle-text-color          : #86868b;
+
+$primary-color              : #0066cc;
+$success-color              : #059669;
+$warning-color              : #d97706;
+$danger-color               : #dc2626;
+$info-color                 : #0066cc;
+
+/* brands */
+$behance-color              : #1769FF;
+$dribbble-color             : #ea4c89;
+$facebook-color             : #3b5998;
+$flickr-color               : #ff0084;
+$foursquare-color           : #0072b1;
+$github-color               : #1d1d1f;
+$google-plus-color          : #dd4b39;
+$instagram-color            : #517fa4;
+$lastfm-color               : #d51007;
+$linkedin-color             : #007bb6;
+$pinterest-color            : #cb2027;
+$rss-color                  : #fa9b39;
+$soundcloud-color           : #ff3300;
+$stackoverflow-color        : #fe7a15;
+$tumblr-color               : #32506d;
+$twitter-color              : #55acee;
+$vimeo-color                : #1ab7ea;
+$vine-color                 : #00bf8f;
+$youtube-color              : #bb0000;
+$xing-color                 : #006567;
+
+
+/* links */
+$link-color                 : #0066cc;
+$link-color-hover           : #004f9e;
+$link-color-visited         : #0066cc;
+$masthead-link-color        : #1d1d1f;
+$masthead-link-color-hover  : #0066cc;
+
+
+/*
+   Breakpoints
+   ========================================================================== */
+
+@include breakpoint-set("to ems", true);
+
+$small                      : 600px !default;
+$medium                     : 768px !default;
+$medium-wide                : 900px !default;
+$large                      : 1080px !default;
+$x-large                    : 1280px !default;
+
+/*
+   Grid
+   ========================================================================== */
+
+$right-sidebar-width-narrow : 0px;
+$right-sidebar-width        : 0px;
+$right-sidebar-width-wide   : 0px;
+
+$susy: (
+  columns: 12,
+  column-width: 120px,
+  gutters: 1/4,
+  math: fluid,
+  output: float,
+  gutter-position: after,
+  container: 1080px,
+  global-box-sizing: border-box,
+);
+
+
+/*
+   Other
+   ========================================================================== */
+
+$border-radius              : 12px;
+$box-shadow                 : 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 24px rgba(0, 0, 0, 0.04);
+$navicon-width              : 24px;
+$navicon-height             : 2px;
+$global-transition          : all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
