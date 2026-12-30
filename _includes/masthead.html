@@ -19,26 +19,22 @@
         <ul class="hidden-links hidden"></ul>
       </nav>
       {% if page.body_class == "home-page" or page.body_class == "journal-post-page" %}
-        <div class="theme-picker" data-theme-picker>
-          <button class="theme-picker__trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-picker-menu" data-theme-trigger>
-            <svg class="theme-picker__trigger-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="8.25"></circle>
-              <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z"></path>
-            </svg>
-            <span class="sr-only">Appearance</span>
-          </button>
-          <div class="theme-picker__menu" id="theme-picker-menu" role="radiogroup" aria-label="Appearance" hidden data-theme-menu>
-            <button class="theme-picker__option" type="button" role="radio" aria-checked="true" tabindex="0" data-theme-option="system">
-              <span>System</span><span class="theme-picker__check" aria-hidden="true">&#10003;</span>
-            </button>
-            <button class="theme-picker__option" type="button" role="radio" aria-checked="false" tabindex="-1" data-theme-option="light">
-              <span>Light</span><span class="theme-picker__check" aria-hidden="true">&#10003;</span>
-            </button>
-            <button class="theme-picker__option" type="button" role="radio" aria-checked="false" tabindex="-1" data-theme-option="dark">
-              <span>Dark</span><span class="theme-picker__check" aria-hidden="true">&#10003;</span>
-            </button>
-          </div>
-        </div>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" data-theme-toggle>
+          <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle class="theme-toggle__core" cx="12" cy="12" r="4.6"></circle>
+            <g class="theme-toggle__rays">
+              <line x1="12" y1="2.3" x2="12" y2="4.1"></line>
+              <line x1="18.87" y1="5.13" x2="17.6" y2="6.4"></line>
+              <line x1="21.7" y1="12" x2="19.9" y2="12"></line>
+              <line x1="18.87" y1="18.87" x2="17.6" y2="17.6"></line>
+              <line x1="12" y1="21.7" x2="12" y2="19.9"></line>
+              <line x1="5.13" y1="18.87" x2="6.4" y2="17.6"></line>
+              <line x1="2.3" y1="12" x2="4.1" y2="12"></line>
+              <line x1="5.13" y1="5.13" x2="6.4" y2="6.4"></line>
+            </g>
+            <path class="theme-toggle__moon" d="M15.17 6.01A6 6 0 1 0 15.17 17.99A6.8 6.8 0 0 1 15.17 6.01Z"></path>
+          </svg>
+        </button>
       {% endif %}
     </div>
   </div>

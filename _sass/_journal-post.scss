@@ -39,6 +39,10 @@
     color: var(--journal-ink);
   }
 
+  .page__inner-wrap {
+    @include clearfix;
+  }
+
   .page__inner-wrap,
   .page__comments-wrapper {
     max-width: 46rem;
@@ -80,7 +84,7 @@
   }
 
   .page__content {
-    color: var(--journal-ink);
+    color: var(--journal-body);
     font-family: var(--journal-sans);
     font-size: 1.02rem;
     line-height: 1.82;
@@ -140,7 +144,7 @@
     dl,
     dt,
     dd {
-      color: var(--journal-ink);
+      color: var(--journal-body);
     }
 
     p {

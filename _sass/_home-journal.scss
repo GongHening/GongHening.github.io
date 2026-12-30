@@ -7,16 +7,9 @@
   background: #f3f9fd;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root.home-theme:not([data-theme="light"]) {
-    color-scheme: dark;
-    background: #081720;
-  }
-}
-
 :root.home-theme[data-theme="dark"] {
   color-scheme: dark;
-  background: #081720;
+  background: #121418;
 }
 
 body.home-page,
@@ -25,6 +18,7 @@ body.journal-post-page {
   --journal-paper: #ffffff;
   --journal-paper-elevated: #f8fcff;
   --journal-ink: #132630;
+  --journal-body: #132630;
   --journal-muted: #536b78;
   --journal-faint: #5d7582;
   --journal-rule: rgba(35, 111, 158, 0.16);
@@ -45,54 +39,6 @@ body.journal-post-page {
   color: var(--journal-ink);
   background-color: var(--journal-canvas);
   background-image: radial-gradient(circle at 78% -10rem, var(--journal-sky-glow), transparent 34rem);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body.home-page,
-  :root:not([data-theme="light"]) body.journal-post-page {
-    --journal-canvas: #081720;
-    --journal-paper: #0d1e28;
-    --journal-paper-elevated: #132833;
-    --journal-ink: #eaf7fc;
-    --journal-muted: #a9c1cc;
-    --journal-faint: #7f9caa;
-    --journal-rule: rgba(117, 203, 242, 0.18);
-    --journal-rule-strong: rgba(117, 203, 242, 0.32);
-    --journal-accent: #75cbf2;
-    --journal-accent-soft: rgba(56, 189, 248, 0.13);
-    --journal-sky: #38bdf8;
-    --journal-sky-glow: rgba(56, 189, 248, 0.07);
-    --journal-nav: rgba(8, 23, 32, 0.74);
-    --journal-glass: rgba(13, 30, 40, 0.68);
-    --journal-glass-border: rgba(117, 203, 242, 0.18);
-    --journal-glass-highlight: inset 0 1px 0 rgba(234, 247, 252, 0.08);
-    --journal-glass-shadow: 0 16px 44px rgba(0, 0, 0, 0.3);
-    --journal-shadow: 0 16px 44px rgba(0, 0, 0, 0.3);
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] body.home-page,
-:root[data-theme="dark"] body.journal-post-page {
-  --journal-canvas: #081720;
-  --journal-paper: #0d1e28;
-  --journal-paper-elevated: #132833;
-  --journal-ink: #eaf7fc;
-  --journal-muted: #a9c1cc;
-  --journal-faint: #7f9caa;
-  --journal-rule: rgba(117, 203, 242, 0.18);
-  --journal-rule-strong: rgba(117, 203, 242, 0.32);
-  --journal-accent: #75cbf2;
-  --journal-accent-soft: rgba(56, 189, 248, 0.13);
-  --journal-sky: #38bdf8;
-  --journal-sky-glow: rgba(56, 189, 248, 0.07);
-  --journal-nav: rgba(8, 23, 32, 0.74);
-  --journal-glass: rgba(13, 30, 40, 0.68);
-  --journal-glass-border: rgba(117, 203, 242, 0.18);
-  --journal-glass-highlight: inset 0 1px 0 rgba(234, 247, 252, 0.08);
-  --journal-glass-shadow: 0 16px 44px rgba(0, 0, 0, 0.3);
-  --journal-shadow: 0 16px 44px rgba(0, 0, 0, 0.3);
-  color-scheme: dark;
 }
 
 .home-page,
@@ -158,104 +104,198 @@ body.journal-post-page {
     }
   }
 
-  .theme-picker {
+  .theme-toggle {
+    --toggle-color: #236f9e;
+    --core-color: #168ec7;
+    --ray-color: #236f9e;
+    --moon-color: #b4def7;
+    --toggle-highlight: rgba(255, 255, 255, 0.88);
+    --toggle-bg: rgba(245, 251, 255, 0.9);
+    --toggle-hover-bg: rgba(228, 244, 253, 0.96);
+    --toggle-border: rgba(35, 111, 158, 0.22);
+    --toggle-hover-border: rgba(35, 111, 158, 0.38);
+    --toggle-glow: rgba(56, 189, 248, 0.14);
+
     position: relative;
-    flex: 0 0 auto;
-    margin-left: 1rem;
-  }
-
-  .theme-picker__trigger,
-  .theme-picker__option {
-    font-family: var(--journal-sans);
-  }
-
-  .theme-picker__trigger {
-    position: static;
     display: inline-grid;
     width: 2.65rem;
     height: 2.65rem;
+    flex: 0 0 auto;
+    margin-left: 1rem;
     padding: 0;
     place-items: center;
-    color: var(--journal-ink);
-    background: var(--journal-glass);
-    border: 1px solid var(--journal-glass-border);
+    color: var(--toggle-color);
+    background: var(--toggle-bg);
+    border: 1px solid var(--toggle-border);
     border-radius: 50%;
-    box-shadow: var(--journal-glass-highlight);
-    -webkit-backdrop-filter: saturate(130%) blur(16px);
-            backdrop-filter: saturate(130%) blur(16px);
+    box-shadow: inset 0 1px 0 var(--toggle-highlight), 0 3px 10px var(--toggle-glow);
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), color 240ms ease, background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+
+    &::after {
+      position: absolute;
+      top: -1px;
+      right: -1px;
+      bottom: -1px;
+      left: -1px;
+      border: 1.5px solid currentColor;
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      content: "";
+    }
 
     &:hover {
-      color: var(--journal-accent);
-      border-color: var(--journal-rule-strong);
-    }
-  }
-
-  .theme-picker__trigger-icon {
-    width: 1.1rem;
-    height: 1.1rem;
-
-    circle {
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.5;
+      color: var(--toggle-color);
+      background: var(--toggle-hover-bg);
+      border-color: var(--toggle-hover-border);
+      box-shadow: inset 0 1px 0 var(--toggle-highlight), 0 6px 18px var(--toggle-glow);
+      transform: translateY(-1px);
     }
 
-    path {
-      fill: currentColor;
+    &:active {
+      transform: scale(0.9);
+      transition-duration: 100ms;
     }
-  }
 
-  .theme-picker__menu {
-    position: absolute;
-    top: calc(100% + 0.65rem);
-    right: 0;
-    z-index: 80;
-    width: 10.75rem;
-    padding: 0.35rem;
-    background: var(--journal-glass);
-    border: 1px solid var(--journal-glass-border);
-    border-radius: 4px;
-    box-shadow: var(--journal-glass-highlight), var(--journal-glass-shadow);
-    -webkit-backdrop-filter: saturate(130%) blur(22px);
-            backdrop-filter: saturate(130%) blur(22px);
-  }
-
-  .theme-picker__menu[hidden] {
-    display: none;
-  }
-
-  .theme-picker__option {
-    position: static;
-    display: grid;
-    width: 100%;
-    height: auto;
-    min-height: 2.45rem;
-    padding: 0.55rem 0.7rem;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1rem;
-    color: var(--journal-ink);
-    text-align: left;
-    background: transparent;
-    border: 0;
-    border-radius: 2px;
-    font-size: 0.82rem;
-    cursor: pointer;
-
-    &:hover,
     &:focus-visible {
-      background: var(--journal-accent-soft);
-    }
-
-    &[aria-checked="false"] .theme-picker__check {
-      opacity: 0;
+      outline: 2px solid var(--journal-accent);
+      outline-offset: 3px;
     }
   }
 
-  .theme-picker__check {
-    color: var(--journal-accent);
-    font-weight: 700;
+  .theme-toggle__icon {
+    width: 1.3rem;
+    height: 1.3rem;
+    overflow: visible;
+    fill: currentColor;
+  }
+
+  .theme-toggle__core {
+    fill: var(--core-color);
+    opacity: 1;
+    transform: scale(1);
+    transform-origin: 12px 12px;
+    transition: opacity 180ms ease, transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .theme-toggle__moon {
+    fill: var(--moon-color);
+    opacity: 0;
+    stroke: var(--moon-color);
+    stroke-linecap: round;
+    stroke-width: 0.7;
+    stroke-linejoin: round;
+    transform: translate(3px, -2px) scale(0.3) rotate(55deg);
+    transform-origin: 12px 12px;
+    transition: opacity 200ms ease, transform 540ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .theme-toggle__rays {
+    fill: none;
+    stroke: var(--ray-color);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    transform: rotate(0deg);
+    transform-origin: 12px 12px;
+    transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .theme-toggle__rays line {
+    opacity: 1;
+    transform: scale(1);
+    transform-origin: 12px 12px;
+    transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 180ms ease;
+  }
+
+  @for $i from 1 through 8 {
+    .theme-toggle__rays line:nth-child(#{$i}) {
+      transition-delay: ($i - 1) * 20ms, ($i - 1) * 12ms;
+    }
+  }
+
+}
+
+:root[data-theme="dark"] {
+  .theme-toggle {
+    --toggle-color: #b4def7;
+    --toggle-highlight: rgba(255, 255, 255, 0.05);
+    --toggle-bg: rgba(56, 189, 248, 0.07);
+    --toggle-hover-bg: rgba(56, 189, 248, 0.12);
+    --toggle-border: rgba(128, 196, 235, 0.2);
+    --toggle-hover-border: rgba(128, 196, 235, 0.34);
+    --toggle-glow: rgba(56, 189, 248, 0.1);
+
+    &:hover .theme-toggle__moon {
+      transform: translate(-0.898px, 1.667px) scale(1.26) rotate(-28deg);
+    }
+  }
+
+  .theme-toggle__core {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  .theme-toggle__moon {
+    opacity: 1;
+    // Optical centering measured from rendered moon bounds after rotation.
+    transform: translate(-0.641px, 1.283px) scale(1.2) rotate(-20deg);
+  }
+
+  .theme-toggle__rays {
+    transform: rotate(-45deg);
+  }
+
+  .theme-toggle__rays line {
+    opacity: 0;
+    transform: scale(0.15);
+    transition-delay: 0ms;
+  }
+
+}
+
+.home-page .theme-toggle:hover .theme-toggle__rays,
+.journal-post-page .theme-toggle:hover .theme-toggle__rays {
+  transform: rotate(20deg);
+}
+
+.home-page .theme-toggle:hover .theme-toggle__core,
+.journal-post-page .theme-toggle:hover .theme-toggle__core {
+  transform: scale(1.08);
+}
+
+.theme-toggle--pulse {
+  animation: theme-toggle-bounce 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-toggle--pulse::after {
+  animation: theme-toggle-ripple 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes theme-toggle-bounce {
+  0% {
+    transform: scale(1);
+  }
+
+  32% {
+    transform: scale(0.86);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes theme-toggle-ripple {
+  0% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
   }
 }
 
@@ -273,6 +313,10 @@ body.journal-post-page {
             animation: none;
   }
 
+  .page__inner-wrap {
+    @include clearfix;
+  }
+
   .sidebar,
   .page,
   .page__inner-wrap,
@@ -287,7 +331,7 @@ body.journal-post-page {
   }
 
   .page__content {
-    color: var(--journal-ink);
+    color: var(--journal-body);
     font-size: 1rem;
     line-height: 1.75;
 
@@ -623,16 +667,14 @@ body.journal-post-page {
   }
 }
 
-.no-js .theme-picker {
+.no-js .theme-toggle {
   display: none;
 }
 
 .theme-ready .home-page,
 .theme-ready .home-page .masthead,
-.theme-ready .home-page .theme-picker__menu,
 .theme-ready .journal-post-page,
-.theme-ready .journal-post-page .masthead,
-.theme-ready .journal-post-page .theme-picker__menu {
+.theme-ready .journal-post-page .masthead {
   -webkit-transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
           transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
@@ -790,12 +832,35 @@ body.journal-post-page {
 @media (prefers-reduced-motion: reduce) {
   .theme-ready .home-page,
   .theme-ready .home-page .masthead,
-  .theme-ready .home-page .theme-picker__menu,
   .theme-ready .journal-post-page,
-  .theme-ready .journal-post-page .masthead,
-  .theme-ready .journal-post-page .theme-picker__menu {
+  .theme-ready .journal-post-page .masthead {
     -webkit-transition: none;
             transition: none;
+  }
+
+  .home-page,
+  .journal-post-page {
+    .theme-toggle,
+    .theme-toggle__core,
+    .theme-toggle__moon,
+    .theme-toggle__rays {
+      -webkit-transition: none;
+              transition: none;
+    }
+
+    .theme-toggle__rays line,
+    .theme-toggle__rays line:nth-child(n) {
+      -webkit-transition: none;
+              transition: none;
+      -webkit-transition-delay: 0ms;
+              transition-delay: 0ms;
+    }
+  }
+
+  .theme-toggle--pulse,
+  .theme-toggle--pulse::after {
+    -webkit-animation: none;
+            animation: none;
   }
 
   .home-page #main,

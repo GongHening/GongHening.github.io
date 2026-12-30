@@ -2,41 +2,33 @@
   'use strict';
 
   var root = document.documentElement;
-  var picker = document.querySelector('[data-theme-picker]');
+  var toggle = document.querySelector('[data-theme-toggle]');
 
-  if (!picker) {
+  if (!toggle) {
     return;
   }
 
   var storageKey = 'homepage-theme';
-  var systemQuery = window.matchMedia('(prefers-color-scheme: dark)');
-  var trigger = picker.querySelector('[data-theme-trigger]');
-  var menu = picker.querySelector('[data-theme-menu]');
-  var options = Array.prototype.slice.call(picker.querySelectorAll('[data-theme-option]'));
   var themeColor = document.querySelector('[data-home-theme-color]');
   var giscusContainer = document.querySelector('.giscus-comments');
   var giscusObserver = null;
   var giscusSyncTimers = [];
-  var preference = readPreference();
+  var pulseTimer = null;
+  var theme = readTheme();
 
-  function readPreference() {
+  function readTheme() {
     try {
-      var saved = window.localStorage.getItem(storageKey);
-      return saved === 'light' || saved === 'dark' ? saved : 'system';
+      return window.localStorage.getItem(storageKey) === 'dark' ? 'dark' : 'light';
     } catch (error) {
-      return 'system';
+      return 'light';
     }
   }
 
-  function resolvedTheme() {
-    if (preference === 'light' || preference === 'dark') {
-      return preference;
-    }
-
-    return systemQuery.matches ? 'dark' : 'light';
+  function giscusTheme(pageTheme) {
+    return pageTheme === 'dark' ? 'transparent_dark' : 'light';
   }
 
-  function sendGiscusTheme(frame, theme) {
+  function sendGiscusTheme(frame, nextTheme) {
     if (!frame || !frame.contentWindow) {
       return;
     }
@@ -44,19 +36,19 @@
     frame.contentWindow.postMessage({
       giscus: {
         setConfig: {
-          theme: theme
+          theme: giscusTheme(nextTheme)
         }
       }
     }, 'https://giscus.app');
-    frame.setAttribute('data-journal-theme', theme);
+    frame.setAttribute('data-journal-theme', nextTheme);
   }
 
-  function syncGiscusTheme(theme) {
+  function syncGiscusTheme(nextTheme) {
     var script = document.querySelector('.giscus-comments script[src="https://giscus.app/client.js"]');
     var frame = document.querySelector('iframe.giscus-frame');
 
     if (script) {
-      script.setAttribute('data-theme', theme);
+      script.setAttribute('data-theme', giscusTheme(nextTheme));
     }
 
     if (!frame) {
@@ -66,26 +58,26 @@
     if (frame.getAttribute('data-journal-theme-bound') !== 'true') {
       frame.setAttribute('data-journal-theme-bound', 'true');
       frame.addEventListener('load', function () {
-        sendGiscusTheme(frame, resolvedTheme());
+        sendGiscusTheme(frame, theme);
       });
     }
 
-    sendGiscusTheme(frame, theme);
+    sendGiscusTheme(frame, nextTheme);
     return true;
   }
 
-  function scheduleGiscusThemeSync(theme) {
+  function scheduleGiscusThemeSync(nextTheme) {
     giscusSyncTimers.forEach(function (timer) {
       window.clearTimeout(timer);
     });
     giscusSyncTimers = [];
 
-    syncGiscusTheme(theme);
+    syncGiscusTheme(nextTheme);
 
     [120, 500, 1400].forEach(function (delay) {
       giscusSyncTimers.push(window.setTimeout(function () {
-        if (resolvedTheme() === theme) {
-          syncGiscusTheme(theme);
+        if (theme === nextTheme) {
+          syncGiscusTheme(nextTheme);
         }
       }, delay));
     });
@@ -97,149 +89,70 @@
     }
 
     giscusObserver = new MutationObserver(function () {
-      syncGiscusTheme(resolvedTheme());
+      syncGiscusTheme(theme);
     });
     giscusObserver.observe(giscusContainer, {
       childList: true,
       subtree: true
     });
 
-    scheduleGiscusThemeSync(resolvedTheme());
+    scheduleGiscusThemeSync(theme);
   }
 
-  function persistPreference() {
+  function persistTheme() {
     try {
-      if (preference === 'system') {
-        window.localStorage.removeItem(storageKey);
-      } else {
-        window.localStorage.setItem(storageKey, preference);
-      }
+      window.localStorage.setItem(storageKey, theme);
     } catch (error) {}
   }
 
   function updateInterface() {
-    var resolved = resolvedTheme();
+    var isDark = theme === 'dark';
 
-    options.forEach(function (option) {
-      var isSelected = option.getAttribute('data-theme-option') === preference;
-      option.setAttribute('aria-checked', String(isSelected));
-      option.setAttribute('tabindex', isSelected ? '0' : '-1');
-    });
-
-    trigger.setAttribute(
-      'aria-label',
-      'Appearance: ' + (preference === 'system' ? 'System' : preference.charAt(0).toUpperCase() + preference.slice(1)) +
-      ', currently ' + resolved
-    );
-    trigger.setAttribute('data-resolved-theme', resolved);
+    root.setAttribute('data-theme', theme);
+    toggle.setAttribute('aria-pressed', String(isDark));
+    toggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
 
     if (themeColor) {
-      themeColor.setAttribute('content', resolved === 'dark' ? '#11110f' : '#f7f5f1');
+      themeColor.setAttribute('content', isDark ? '#121418' : '#f3f9fd');
     }
 
-    scheduleGiscusThemeSync(resolved);
+    scheduleGiscusThemeSync(theme);
   }
 
-  function applyPreference(nextPreference, shouldPersist) {
-    preference = nextPreference === 'light' || nextPreference === 'dark' ? nextPreference : 'system';
-
-    if (preference === 'system') {
-      root.removeAttribute('data-theme');
-    } else {
-      root.setAttribute('data-theme', preference);
-    }
+  function applyTheme(nextTheme, shouldPersist) {
+    theme = nextTheme === 'dark' ? 'dark' : 'light';
 
     if (shouldPersist) {
-      persistPreference();
+      persistTheme();
     }
 
     updateInterface();
   }
 
-  function openMenu() {
-    menu.hidden = false;
-    trigger.setAttribute('aria-expanded', 'true');
+  toggle.addEventListener('click', function () {
+    applyTheme(theme === 'dark' ? 'light' : 'dark', true);
 
-    var selected = picker.querySelector('[aria-checked="true"]');
-    if (selected) {
-      selected.focus();
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
     }
-  }
 
-  function closeMenu(restoreFocus) {
-    menu.hidden = true;
-    trigger.setAttribute('aria-expanded', 'false');
-
-    if (restoreFocus) {
-      trigger.focus();
-    }
-  }
-
-  trigger.addEventListener('click', function () {
-    if (menu.hidden) {
-      openMenu();
-    } else {
-      closeMenu(false);
-    }
-  });
-
-  options.forEach(function (option) {
-    option.addEventListener('click', function () {
-      applyPreference(option.getAttribute('data-theme-option'), true);
-      closeMenu(true);
-    });
-
-    option.addEventListener('keydown', function (event) {
-      var currentIndex = options.indexOf(option);
-      var nextIndex = currentIndex;
-
-      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
-        nextIndex = (currentIndex + 1) % options.length;
-      } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-        nextIndex = (currentIndex - 1 + options.length) % options.length;
-      } else if (event.key === 'Home') {
-        nextIndex = 0;
-      } else if (event.key === 'End') {
-        nextIndex = options.length - 1;
-      } else if (event.key === 'Escape') {
-        event.preventDefault();
-        closeMenu(true);
-        return;
-      } else {
-        return;
-      }
-
-      event.preventDefault();
-      applyPreference(options[nextIndex].getAttribute('data-theme-option'), true);
-      options[nextIndex].focus();
-    });
-  });
-
-  document.addEventListener('click', function (event) {
-    if (!menu.hidden && !picker.contains(event.target)) {
-      closeMenu(false);
-    }
+    window.clearTimeout(pulseTimer);
+    toggle.classList.remove('theme-toggle--pulse');
+    void toggle.offsetWidth;
+    toggle.classList.add('theme-toggle--pulse');
+    pulseTimer = window.setTimeout(function () {
+      toggle.classList.remove('theme-toggle--pulse');
+      pulseTimer = null;
+    }, 650);
   });
 
   window.addEventListener('storage', function (event) {
     if (event.key === storageKey) {
-      applyPreference(readPreference(), false);
+      applyTheme(readTheme(), false);
     }
   });
 
-  var handleSystemChange = function () {
-    if (preference === 'system') {
-      updateInterface();
-    }
-  };
-
-  if (systemQuery.addEventListener) {
-    systemQuery.addEventListener('change', handleSystemChange);
-  } else if (systemQuery.addListener) {
-    systemQuery.addListener(handleSystemChange);
-  }
-
-  applyPreference(preference, false);
+  applyTheme(theme, false);
   observeGiscus();
 
   window.requestAnimationFrame(function () {

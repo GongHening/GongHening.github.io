@@ -13,29 +13,25 @@
 
 {% if page.body_class == "home-page" or page.body_class == "journal-post-page" %}
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f7f5f1" data-home-theme-color>
+<meta name="theme-color" content="#f3f9fd" data-home-theme-color>
 <script>
   (function () {
     var root = document.documentElement;
-    var preference = null;
+    var theme = 'light';
 
     root.classList.add('home-theme');
 
     try {
-      preference = window.localStorage.getItem('homepage-theme');
+      if (window.localStorage.getItem('homepage-theme') === 'dark') {
+        theme = 'dark';
+      }
     } catch (error) {}
 
-    if (preference === 'light' || preference === 'dark') {
-      root.setAttribute('data-theme', preference);
-    }
+    root.setAttribute('data-theme', theme);
 
-    var resolvedTheme = preference === 'light' || preference === 'dark'
-      ? preference
-      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     var themeColor = document.querySelector('[data-home-theme-color]');
-
     if (themeColor) {
-      themeColor.setAttribute('content', resolvedTheme === 'dark' ? '#11110f' : '#f7f5f1');
+      themeColor.setAttribute('content', theme === 'dark' ? '#121418' : '#f3f9fd');
     }
   }());
 </script>
