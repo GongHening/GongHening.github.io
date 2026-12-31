@@ -11,7 +11,7 @@ redirect_from:
 
 # About
 
-I study computer systems.
+I'm interested in building efficient and scalable systems for AI. From high-level architecture down to low-level tweaks, I care about making ML infrastructure faster, leaner, and more efficient. Lately, I’ve been focused on building Agentic Infra, like agent runtimes and sandboxing systems.
 
 ---
 
@@ -23,7 +23,7 @@ I study computer systems.
 
 # Experience
 
-{% include experience-card.html organization="Wizard Intelligence Learning Lab (Will)" role="Research Intern" time="2026.06 - 2026.08" url="https://wq-will.com/" logo="/images/Will-logo.png" %}
+{% include experience-card.html organization="Wizard Intelligence Learning Lab (Will)" role="Research Intern" time="2026.06 - 2026.09" url="https://wq-will.com/" logo="/images/Will-logo.png" %}
 
 ---
 
