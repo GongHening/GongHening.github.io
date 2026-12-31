@@ -7,14 +7,14 @@
 {% endif %}
 
 <div class="{{ include.type | default: "list" }}__item">
-  <article class="archive__item journal-entry journal-entry--linked" data-collection="{{ post.collection }}">
+  <article class="archive__item journal-entry journal-entry--linked" data-collection="{{ post.type }}">
     <a class="archive__item-link journal-entry__link" href="{% if post.link %}{{ post.link }}{% else %}{{ base_path }}{{ post.url }}{% endif %}" aria-label="Read {{ title | strip_html | escape }}"></a>
     <div class="archive__item-accent"></div>
     <div class="archive__item-body">
       <div class="archive__item-row">
         <div class="archive__item-left">
           <h2 class="archive__item-title" itemprop="headline">
-            {% if post.collection == 'Blogs' %}
+            {% if post.type == 'Blogs' %}
               {{ title }}
             {% elsif post.link %}
               <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
@@ -23,7 +23,7 @@
             {% endif %}
           </h2>
 
-          {% if post.collection == 'Blogs' and post.path contains '20' %}
+          {% if post.type == 'Blogs' and post.path contains '20' %}
             {% if post.description %}
             <p class="archive__item-description">{{ post.description }}</p>
             {% endif %}

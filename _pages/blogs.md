@@ -17,7 +17,7 @@ redirect_from:
 
 Since 2020, I have always written an annual review at the end of each year—a small ritual that keeps me moving forward.
 
-{% for post in site.Blogs reversed %}
+{% for post in site.blogs reversed %}
   {% if post.path contains "20" %}
     {% include archive-single.html %}
   {% endif %}

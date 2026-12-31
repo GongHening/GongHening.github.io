@@ -110,7 +110,7 @@ kramdown:
 
 # Collections
 collections:
-  Blogs:
+  blogs:
     output: true
     permalink: /:collection/:path/
 
@@ -124,10 +124,10 @@ defaults:
       layout: single
       author_profile: true
       comments: false
-  # _Blogs
+  # _blogs
   - scope:
       path: ""
-      type: Blogs
+      type: blogs
     values:
       layout: single
       author_profile: true

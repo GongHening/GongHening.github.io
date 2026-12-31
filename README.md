@@ -5,7 +5,7 @@ This repository contains the source code for my personal website, hosted at [gon
 ## Structure
 
 ```
-├── _Blogs/              # Annual review essays (2020–2025)
+├── _blogs/              # Annual review essays (2020–2025)
 ├── _data/               # Navigation, author profile
 ├── _includes/           # HTML partials (header, cards, sidebar, etc.)
 ├── _layouts/            # Page layout templates
