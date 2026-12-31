@@ -4,9 +4,9 @@
 
 .home-page,
 .journal-post-page {
-  --journal-entry-title-size: 1.2rem;
+  --journal-entry-title-size: var(--fs-entry-title);
   --journal-entry-padding-y: 1rem;
-  --journal-entry-meta-size: 0.68rem;
+  --journal-entry-meta-size: var(--fs-meta);
 
   padding-bottom: 4.5rem;
 
@@ -16,13 +16,11 @@
   }
 
   .page__content {
-    font-size: 0.92rem;
+    font-size: var(--fs-body);
   }
 }
 
 .home-page {
-  --home-section-text-size: 0.95rem;
-
   .page__content {
     line-height: 1.62;
 
@@ -32,28 +30,28 @@
 
     > h1,
     > h1:first-of-type {
-      font-size: clamp(1.7rem, 2.9vw, 2.2rem);
+      font-size: var(--fs-heading);
     }
 
     > h1:first-of-type + p {
-      font-size: var(--home-section-text-size);
+      font-size: var(--fs-body);
       font-weight: 400;
       line-height: 1.58;
     }
 
     > h1:not(:first-of-type) + p {
       margin: -0.1rem 0 1.55rem;
-      font-size: 0.9rem;
+      font-size: var(--fs-body);
       line-height: 1.58;
     }
 
     > h2 {
-      font-size: clamp(1.45rem, 2.4vw, 1.8rem);
+      font-size: var(--fs-heading);
     }
 
     > h2 + p {
       margin-bottom: 1.5rem;
-      font-size: 0.86rem;
+      font-size: var(--fs-body);
       line-height: 1.6;
     }
 
@@ -65,12 +63,12 @@
   .archive__item[data-collection="Education"],
   .archive__item[data-collection="Experience"] {
     .archive__item-title {
-      font-size: 1.2rem;
+      font-size: var(--fs-entry-title);
     }
 
     .education-card__major,
     .experience-card__role {
-      font-size: 0.8rem;
+      font-size: var(--fs-small);
     }
 
     .archive__item-logo {
@@ -102,7 +100,7 @@
     }
 
     strong {
-      font-size: var(--home-section-text-size);
+      font-size: var(--fs-body);
     }
   }
 }
@@ -113,13 +111,13 @@
   }
 
   .page__title {
-    font-size: clamp(2.35rem, 4.8vw, 3.75rem);
+    font-size: var(--fs-display);
     line-height: 1.04;
   }
 
   .page__header-meta {
     margin-top: 1rem;
-    font-size: 0.66rem;
+    font-size: var(--fs-meta);
   }
 
   .page__content {
@@ -127,19 +125,19 @@
 
     h2 {
       margin: 2.6rem 0 1rem;
-      font-size: 1.65rem;
+      font-size: var(--fs-heading);
     }
 
     h3 {
       margin: 2.1rem 0 0.8rem;
-      font-size: 1.24rem;
+      font-size: var(--fs-subheading);
     }
 
     h4,
     h5,
     h6 {
       margin: 1.6rem 0 0.65rem;
-      font-size: 0.96rem;
+      font-size: var(--fs-body);
     }
 
     p {
@@ -172,18 +170,18 @@
   .journal-blog-index {
     > p:first-child {
       margin-bottom: 2.75rem;
-      font-size: 0.94rem;
+      font-size: var(--fs-body);
       line-height: 1.6;
     }
 
     > h2 {
       margin-bottom: 0.75rem;
-      font-size: clamp(1.55rem, 2.5vw, 1.85rem);
+      font-size: var(--fs-heading);
     }
 
     > h2 + p {
       margin-bottom: 1.75rem;
-      font-size: 0.88rem;
+      font-size: var(--fs-body);
       line-height: 1.65;
     }
 
@@ -196,7 +194,7 @@
     }
 
     .archive__item-description {
-      font-size: 0.78rem;
+      font-size: var(--fs-small);
     }
 
     .archive__item-meta-item {
@@ -210,12 +208,12 @@
   }
 
   .page__comments-title {
-    font-size: 1.3rem;
+    font-size: var(--fs-subheading);
   }
 
   .page__comments-hint {
     margin-bottom: 1.2rem;
-    font-size: 0.72rem;
+    font-size: var(--fs-small);
   }
 }
 
@@ -224,11 +222,11 @@
   .journal-post-page {
     .sidebar .author__name {
       margin-top: 1.1rem;
-      font-size: 1.16rem;
+      font-size: var(--fs-entry-title);
     }
 
     .author__bio {
-      font-size: 0.76rem;
+      font-size: var(--fs-small);
     }
 
     .author__urls {
@@ -237,7 +235,7 @@
 
       a {
         padding: 0.46rem 0;
-        font-size: 0.72rem;
+        font-size: var(--fs-meta);
       }
     }
   }
@@ -259,7 +257,6 @@
 @media (max-width: 767px) {
   .home-page,
   .journal-post-page {
-    --journal-entry-title-size: 1.12rem;
     --journal-entry-padding-y: 0.9rem;
 
     #main {
@@ -273,22 +270,8 @@
 
   .home-page {
     .page__content {
-      > h1,
-      > h1:first-of-type {
-        font-size: 1.6rem;
-      }
-
-      > h1:first-of-type + p {
-        font-size: var(--home-section-text-size);
-      }
-
       > h1:not(:first-of-type) + p {
         margin-bottom: 1.3rem;
-        font-size: 0.86rem;
-      }
-
-      > h2 {
-        font-size: 1.4rem;
       }
 
       > h2 + p {
@@ -307,29 +290,21 @@
       padding-bottom: 0;
     }
 
-    .page__title {
-      font-size: clamp(1.95rem, 9vw, 2.5rem);
-    }
-
     .page__content {
-      font-size: 0.9rem;
       line-height: 1.65;
 
       h2 {
         margin-top: 2.2rem;
-        font-size: 1.45rem;
       }
 
       h3 {
         margin-top: 1.75rem;
-        font-size: 1.15rem;
       }
     }
 
     .journal-blog-index {
       > p:first-child {
         margin-bottom: 2.25rem;
-        font-size: 0.9rem;
       }
 
     }
@@ -339,21 +314,14 @@
 @media (max-width: 599px) {
   body.home-page,
   body.journal-post-page {
-    --journal-entry-title-size: 1.08rem;
     --journal-entry-padding-y: 0.8rem;
 
     padding-bottom: 2.5rem;
   }
 
   .home-page {
-    --home-section-text-size: 0.95rem;
-
     .archive__item[data-collection="Education"],
     .archive__item[data-collection="Experience"] {
-      .archive__item-title {
-        font-size: 1.1rem;
-      }
-
       .archive__item-logo {
         width: 5.25rem;
         height: 5.25rem;
@@ -363,12 +331,5 @@
     .home-awards li {
       padding: 0.65rem 0;
     }
-  }
-
-  .journal-post-page {
-    .page__title {
-      font-size: clamp(1.8rem, 9vw, 2.2rem);
-    }
-
   }
 }

@@ -44,7 +44,7 @@
     margin: 1.35rem 0 0.35rem;
     color: var(--journal-ink);
     font-family: var(--journal-serif);
-    font-size: 1.3rem;
+    font-size: var(--fs-entry-title);
     font-weight: 400;
     letter-spacing: -0.015em;
     line-height: 1.2;
@@ -54,7 +54,7 @@
     margin: 0;
     color: var(--journal-muted);
     font-family: var(--journal-serif);
-    font-size: 0.82rem;
+    font-size: var(--fs-small);
     font-style: italic;
     line-height: 1.55;
   }
@@ -101,7 +101,7 @@
       color: var(--journal-muted);
       background: transparent;
       border-radius: 0;
-      font-size: 0.76rem;
+      font-size: var(--fs-meta);
       font-weight: 500;
       letter-spacing: 0.015em;
       text-transform: none;
@@ -186,11 +186,6 @@
 
     .sidebar .author__name {
       margin: 0 0 0.25rem;
-      font-size: 1rem;
-    }
-
-    .author__bio {
-      font-size: 0.75rem;
     }
 
     .author__urls-wrapper {
@@ -229,7 +224,6 @@
         margin: 0;
         padding: 0;
         gap: 0.4rem;
-        font-size: 0.72rem;
         line-height: 1.4;
         letter-spacing: 0.02em;
 

@@ -23,13 +23,13 @@ body.home-page {
 
   .page__content {
     color: $text-color;
-    font-size: 1rem;
+    font-size: var(--fs-body);
     line-height: 1.75;
 
     > h1 {
       margin: 4rem 0 1rem;
       padding: 0;
-      font-size: clamp(1.75rem, 2.8vw, 2rem);
+      font-size: var(--fs-heading);
       font-weight: 650;
       line-height: 1.1;
       letter-spacing: -0.035em;
@@ -37,7 +37,7 @@ body.home-page {
 
     > h1:first-of-type {
       margin-top: 0;
-      font-size: clamp(3rem, 4.8vw, 3.5rem);
+      font-size: var(--fs-heading);
       font-weight: 700;
       line-height: 1.02;
       letter-spacing: -0.05em;
@@ -46,14 +46,13 @@ body.home-page {
     > h2 {
       margin: 2.25rem 0 0.85rem;
       padding: 0;
-      font-size: clamp(1.2rem, 1.8vw, 1.35rem);
+      font-size: var(--fs-heading);
       font-weight: 600;
       line-height: 1.25;
       letter-spacing: -0.02em;
     }
 
     > p {
-      max-width: 44rem;
       color: #424245;
       line-height: 1.8;
     }
@@ -100,14 +99,14 @@ body.home-page {
   .sidebar .author__name {
     margin: 0.9rem 0 0.35rem;
     color: $text-color;
-    font-size: 0.95rem;
+    font-size: var(--fs-entry-title);
     font-weight: 600;
   }
 
   .author__bio {
     margin: 0 0 1rem;
     color: $muted-text-color;
-    font-size: 0.78rem;
+    font-size: var(--fs-small);
     line-height: 1.55;
   }
 
@@ -174,7 +173,7 @@ body.home-page {
 
     .archive__item-title {
       color: $text-color;
-      font-size: 1rem;
+      font-size: var(--fs-entry-title);
       line-height: 1.4;
     }
 
@@ -248,7 +247,7 @@ body.home-page {
     }
 
     .archive__item-title {
-      font-size: 0.98rem;
+      font-size: var(--fs-entry-title);
       line-height: 1.4;
 
       a {
@@ -259,7 +258,7 @@ body.home-page {
     .archive__item-description {
       margin-top: 0.3rem;
       color: $muted-text-color;
-      font-size: 0.82rem;
+      font-size: var(--fs-small);
       line-height: 1.55;
     }
 
@@ -283,7 +282,7 @@ body.home-page {
       background: var(--card-meta-bg);
       border: 1px solid var(--card-meta-border);
       border-radius: 10px;
-      font-size: 0.76rem;
+      font-size: var(--fs-meta);
       line-height: 1.35;
       letter-spacing: -0.005em;
     }
@@ -373,7 +372,7 @@ body.home-page {
 
     strong {
       color: $text-color;
-      font-size: 0.9rem;
+      font-size: var(--fs-body);
       font-weight: 550;
       line-height: 1.5;
     }
@@ -383,7 +382,7 @@ body.home-page {
       color: #0066cc;
       background: #eef6ff;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: var(--fs-meta);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -470,11 +469,6 @@ body.home-page {
     .page__content {
       > h1 {
         margin-top: 3.25rem;
-        font-size: clamp(1.75rem, 8vw, 2rem);
-      }
-
-      > h1:first-of-type {
-        font-size: clamp(2.75rem, 12vw, 3rem);
       }
 
       > h2 {

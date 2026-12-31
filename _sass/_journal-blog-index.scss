@@ -7,21 +7,21 @@
       margin: 0 0 clamp(4rem, 7vw, 5.75rem);
       color: var(--journal-muted);
       font-family: var(--journal-serif);
-      font-size: 1.08rem;
+      font-size: var(--fs-body);
       font-style: italic;
       line-height: 1.65;
     }
 
     > h2 {
       margin: 0 0 1rem;
-      font-size: clamp(1.9rem, 3vw, 2.35rem);
+      font-size: var(--fs-heading);
     }
 
     > h2 + p {
       max-width: 40rem;
       margin: 0 0 2.5rem;
       color: var(--journal-muted);
-      font-size: 0.96rem;
+      font-size: var(--fs-body);
       line-height: 1.75;
     }
 
@@ -89,7 +89,7 @@
       padding: 0;
       color: var(--journal-ink);
       font-family: var(--journal-serif);
-      font-size: 1.42rem;
+      font-size: var(--fs-entry-title);
       font-weight: 400;
       line-height: 1.35;
       letter-spacing: -0.015em;
@@ -100,7 +100,7 @@
       margin-top: 0.42rem;
       margin-bottom: 0;
       color: var(--journal-muted);
-      font-size: 0.82rem;
+      font-size: var(--fs-small);
       line-height: 1.6;
     }
 
@@ -123,7 +123,7 @@
       border: 0;
       border-radius: 0;
       font-family: $monospace;
-      font-size: 0.68rem;
+      font-size: var(--fs-meta);
       line-height: 1.45;
       letter-spacing: 0.02em;
       text-align: right;
@@ -157,7 +157,7 @@
 
 .home-page .home-blog-entry__title {
   font-family: var(--journal-serif);
-  font-size: 1.42rem;
+  font-size: var(--fs-entry-title);
   line-height: 1.35;
   letter-spacing: -0.015em;
 }
@@ -165,7 +165,7 @@
 .home-page .home-blog-entry__meta {
   color: var(--journal-faint);
   font-family: $monospace;
-  font-size: 0.69rem;
+  font-size: var(--fs-meta);
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -174,11 +174,6 @@
   .journal-post-page .journal-blog-index {
     > p:first-child {
       margin-bottom: 3.5rem;
-      font-size: 1rem;
-    }
-
-    > h2 {
-      font-size: 1.75rem;
     }
 
     .archive__item-row {
@@ -208,17 +203,10 @@
       padding: 1.3rem 0;
     }
 
-    .archive__item-title {
-      font-size: 1.24rem;
-    }
   }
 
   .home-page .home-blog-entry {
     padding: 1.3rem 0;
     gap: 1rem;
-  }
-
-  .home-page .home-blog-entry__title {
-    font-size: 1.24rem;
   }
 }

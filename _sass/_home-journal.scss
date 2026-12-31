@@ -35,6 +35,13 @@ body.journal-post-page {
   --journal-shadow: 0 14px 38px rgba(31, 81, 112, 0.11);
   --journal-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Noto Serif SC", serif;
   --journal-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+  --fs-display: clamp(2.35rem, 4.8vw, 3.75rem);
+  --fs-heading: clamp(1.55rem, 2.9vw, 2rem);
+  --fs-subheading: 1.3rem;
+  --fs-entry-title: 1.2rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-meta: 0.75rem;
   color-scheme: light;
   color: var(--journal-ink);
   background-color: var(--journal-canvas);
@@ -332,7 +339,7 @@ body.journal-post-page {
 
   .page__content {
     color: var(--journal-body);
-    font-size: 1rem;
+    font-size: var(--fs-body);
     line-height: 1.75;
 
     > h1 {
@@ -340,7 +347,7 @@ body.journal-post-page {
       padding: 0;
       color: var(--journal-ink);
       font-family: var(--journal-serif);
-      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-size: var(--fs-heading);
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.035em;
@@ -349,26 +356,23 @@ body.journal-post-page {
 
     > h1:first-of-type {
       margin-top: 0;
-      font-size: clamp(2rem, 3.8vw, 2.75rem);
     }
 
     > h1:first-of-type + p {
-      max-width: 38rem;
       margin: 0;
       color: var(--journal-ink);
       font-family: var(--journal-serif);
-      font-size: 1.05rem;
+      font-size: var(--fs-body);
       font-weight: 400;
       line-height: 1.7;
       letter-spacing: 0;
     }
 
     > h1:not(:first-of-type) + p {
-      max-width: 38rem;
       margin: -0.25rem 0 2.25rem;
       color: var(--journal-muted);
       font-family: var(--journal-sans);
-      font-size: 1rem;
+      font-size: var(--fs-body);
       font-style: normal;
       line-height: 1.7;
     }
@@ -378,17 +382,16 @@ body.journal-post-page {
       padding: 0;
       color: var(--journal-ink);
       font-family: var(--journal-serif);
-      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-size: var(--fs-heading);
       font-weight: 400;
       line-height: 1.15;
       letter-spacing: -0.025em;
     }
 
     > h2 + p {
-      max-width: 41rem;
       margin: 0 0 2.25rem;
       color: var(--journal-muted);
-      font-size: 0.95rem;
+      font-size: var(--fs-body);
       line-height: 1.75;
     }
 
@@ -518,7 +521,7 @@ body.journal-post-page {
     }
 
     .archive__item-title {
-      font-size: 1.42rem;
+      font-size: var(--fs-entry-title);
       line-height: 1.35;
     }
 
@@ -532,7 +535,7 @@ body.journal-post-page {
   .archive__item[data-collection="Education"] .education-card__major,
   .archive__item[data-collection="Experience"] .experience-card__role {
     margin-top: 0.45rem;
-    font-size: 0.88rem;
+    font-size: var(--fs-small);
     line-height: 1.55;
   }
 
@@ -563,7 +566,7 @@ body.journal-post-page {
     margin: 1rem 0 0;
     color: var(--journal-faint);
     font-family: $monospace;
-    font-size: 0.7rem;
+    font-size: var(--fs-meta);
     font-variant-numeric: tabular-nums;
     line-height: 1.5;
     letter-spacing: 0.03em;
@@ -581,13 +584,13 @@ body.journal-post-page {
     }
 
     .archive__item-title {
-      font-size: 1.38rem;
+      font-size: var(--fs-entry-title);
       line-height: 1.35;
     }
 
     .archive__item-description {
       margin-top: 0.42rem;
-      font-size: 0.82rem;
+      font-size: var(--fs-small);
       line-height: 1.6;
     }
 
@@ -611,7 +614,7 @@ body.journal-post-page {
       border: 0;
       border-radius: 0;
       font-family: $monospace;
-      font-size: 0.68rem;
+      font-size: var(--fs-meta);
       line-height: 1.45;
       letter-spacing: 0.02em;
       text-align: right;
@@ -644,7 +647,7 @@ body.journal-post-page {
     strong {
       color: var(--journal-ink);
       font-family: var(--journal-serif);
-      font-size: 1.08rem;
+      font-size: var(--fs-body);
       font-weight: 400;
       line-height: 1.45;
     }
@@ -659,7 +662,7 @@ body.journal-post-page {
       background: transparent;
       border-radius: 0;
       font-family: $monospace;
-      font-size: 0.69rem;
+      font-size: var(--fs-meta);
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.02em;
       white-space: nowrap;
@@ -704,25 +707,13 @@ body.journal-post-page {
     }
 
     .page__content {
-      > h1,
-      > h1:first-of-type {
-        font-size: 2rem;
-      }
-
       > h1:first-of-type + p {
-        max-width: 38rem;
-        font-size: 1rem;
         line-height: 1.7;
         letter-spacing: 0;
       }
 
       > h1:not(:first-of-type) + p {
         margin-bottom: 1.8rem;
-        font-size: 0.96rem;
-      }
-
-      > h2 {
-        font-size: 1.75rem;
       }
 
       > h2 + p {
@@ -776,10 +767,6 @@ body.journal-post-page {
         gap: 1rem;
       }
 
-      .archive__item-title {
-        font-size: 1.22rem;
-      }
-
       .archive__item-logo {
         width: 6.25rem;
         height: 6.25rem;
@@ -795,10 +782,6 @@ body.journal-post-page {
         gap: 1rem;
       }
 
-      .archive__item-title {
-        font-size: 1.22rem;
-      }
-
       .experience-card__logo {
         width: 6.25rem;
         height: 6.25rem;
@@ -808,10 +791,6 @@ body.journal-post-page {
     .archive__item[data-collection="Blogs"] {
       .archive__item-body {
         padding: 1.25rem 0;
-      }
-
-      .archive__item-title {
-        font-size: 1.24rem;
       }
     }
 
