@@ -33,12 +33,6 @@
       font-size: var(--fs-heading);
     }
 
-    > h1:first-of-type + p {
-      font-size: var(--fs-body);
-      font-weight: 400;
-      line-height: 1.58;
-    }
-
     > h1:not(:first-of-type) + p {
       margin: -0.1rem 0 1.55rem;
       font-size: var(--fs-body);

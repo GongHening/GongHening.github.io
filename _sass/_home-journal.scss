@@ -358,14 +358,19 @@ body.journal-post-page {
       margin-top: 0;
     }
 
-    > h1:first-of-type + p {
-      margin: 0;
-      color: var(--journal-ink);
-      font-family: var(--journal-serif);
-      font-size: var(--fs-body);
-      font-weight: 400;
-      line-height: 1.7;
-      letter-spacing: 0;
+    > .home-about-intro {
+      p {
+        margin: 0 0 $indent-var;
+        color: var(--journal-ink);
+        font-family: var(--journal-serif);
+        font-size: var(--fs-body);
+        font-weight: 400;
+        line-height: 1.7;
+      }
+
+      p:last-child {
+        margin-bottom: 0;
+      }
     }
 
     > h1:not(:first-of-type) + p {
