@@ -1,12 +1,12 @@
 ---
-permalink: /Blogs/
+permalink: /blogs/
 title: "Blogs"
 excerpt: "Annual Reviews"
 author_profile: true
 comments: false
 body_class: journal-post-page
 redirect_from:
-  - /blogs/
+  - /Blogs/
 ---
 
 <div class="journal-blog-index" markdown="1">

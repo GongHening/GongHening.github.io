@@ -433,7 +433,7 @@ body.journal-post-page {
   .archive__item,
   .archive__item[data-collection="Education"],
   .archive__item[data-collection="Experience"],
-  .archive__item[data-collection="Blogs"] {
+  .archive__item[data-collection="blogs"] {
     min-height: 0;
     color: var(--journal-ink);
     background: transparent;
@@ -573,7 +573,7 @@ body.journal-post-page {
     white-space: nowrap;
   }
 
-  .archive__item[data-collection="Blogs"] {
+  .archive__item[data-collection="blogs"] {
     .archive__item-body {
       padding: 1.45rem 0;
     }
@@ -625,7 +625,7 @@ body.journal-post-page {
     }
   }
 
-  .page__content > .list__item:last-of-type .archive__item[data-collection="Blogs"] {
+  .page__content > .list__item:last-of-type .archive__item[data-collection="blogs"] {
     border-bottom: 1px solid var(--journal-rule);
   }
 
@@ -725,7 +725,7 @@ body.journal-post-page {
       }
     }
 
-    .archive__item[data-collection="Blogs"] {
+    .archive__item[data-collection="blogs"] {
       .archive__item-row {
         grid-template-columns: 1fr;
         gap: 0.8rem;
@@ -788,7 +788,7 @@ body.journal-post-page {
       }
     }
 
-    .archive__item[data-collection="Blogs"] {
+    .archive__item[data-collection="blogs"] {
       .archive__item-body {
         padding: 1.25rem 0;
       }

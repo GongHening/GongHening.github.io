@@ -11,13 +11,15 @@ redirect_from:
 
 # About
 
-I'm interested in building efficient and scalable systems for AI. From high-level architecture down to low-level tweaks, I care about making ML infrastructure faster, leaner, and more efficient. Lately, I’ve been focused on building Agentic Infra, like agent runtimes and sandboxing systems.
+I’m a third-year undergraduate student in the School of Electronics Engineering and Computer Science at Peking University, where I’m fortunate to conduct research under the supervision of [Prof. Xin Jin](https://xinjin.github.io/).
+
+I'm interested in building high-performance and scalable systems for AI. From high-level architecture down to low-level tweaks, I care about making ML infrastructure faster, leaner, and more efficient. Lately, I’ve been focused on building Agentic Infra, like agent runtimes and sandboxing systems.
 
 ---
 
 # Education
 
-{% include education-card.html school="Peking University" major="Elite Class, Information and Computational Science, School of EECS" time="2024.09 - Present" url="https://eecs.pku.edu.cn/" logo="/images/PKU.png" %}
+{% include education-card.html school="Peking University" major="Elite Class, Computer Science, School of EECS" time="2024.09 - Present" url="https://eecs.pku.edu.cn/" logo="/images/PKU.png" %}
 
 ---
 
@@ -32,7 +34,7 @@ I'm interested in building efficient and scalable systems for AI. From high-leve
 # Blogs
 
 <p class="home-blog-entry-wrap">
-  <a class="home-blog-entry journal-entry journal-entry--linked" href="{{ base_path }}/Blogs/">
+  <a class="home-blog-entry journal-entry journal-entry--linked" href="{{ base_path }}/blogs/">
     <span class="home-blog-entry__title">Annual Reviews</span>
     <span class="home-blog-entry__meta">2020—Present <span aria-hidden="true">→</span></span>
   </a>
